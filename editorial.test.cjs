@@ -18,3 +18,11 @@ for (const [file, theme, source] of [
   assert.ok(css.includes(`body[data-theme="${theme}"]`));
 }
 console.log('Editorial styles, page themes and destinations verified');
+
+for (const file of ['index.html', 'back.html', 'shoulder.html', 'training.html']) {
+  const html = fs.readFileSync(file, 'utf8');
+  assert.doesNotMatch(html, /<a\b[^>]*href="(?:\.\/)?(?:index|back|shoulder|training)\.html\b/i, file);
+  assert.doesNotMatch(html, /introduce\/price\/|継続料金を見る|class="rail-links"/, file);
+  assert.match(html, /href="#top"/, file);
+  assert.match(html, /id="top"/, file);
+}
